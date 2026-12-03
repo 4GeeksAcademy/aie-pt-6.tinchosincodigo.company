@@ -4,6 +4,13 @@
 
 Fase inicial de setup de arquitectura e infraestructura AI-ready en la rama `feature/agent-memory-bank`. El repositorio sigue siendo una plantilla de monorepo con documentación y estructura base; todavía no se ha implementado código de aplicación. El trabajo de esta fase establece contexto fiable, rutas canónicas y convenciones antes de iniciar implementaciones.
 
+## Inicio de implementación Hito 1 — 2026-12-03
+
+- Rama de trabajo indicada: `feat/brasaland-website`.
+- Añadidos `specs.md` y `plan.md` en la raíz, y actualizado `AGENTS.md` para exigir su lectura antes de editar código, proteger `BRIEFING.md`, fijar las rutas web y exigir `git diff --check` antes de cada commit.
+- Implementación inicial en `uis/website/`: landing española, página de registro Brasa Points y JavaScript cliente para campos dependientes y validación; el registro es simulado.
+- Verificación y revisión final pendientes. No se ha realizado commit.
+
 ## Hitos completados
 
 - Empresa elegida: **Brasaland**, documentada en `company-choice.md`.

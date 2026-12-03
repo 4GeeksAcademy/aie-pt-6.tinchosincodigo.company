@@ -9,6 +9,8 @@ Antes de proponer cambios o editar código, lee íntegramente:
 3. `memory-bank/techContext.md`.
 4. `memory-bank/progress.md`.
 
+Para esta rama `feat/brasaland-website`, antes de editar código lee íntegramente además `specs.md` y `plan.md`. `BRIEFING.md` es de solo lectura y no debe modificarse.
+
 Consulta además los `README.md` de las carpetas afectadas antes de trabajar en ellas. Si hay discrepancias entre la documentación técnica, no inventes decisiones: señala la discrepancia y solicita aclaración cuando afecte la implementación.
 
 ## Arquitectura y ubicaciones oficiales
@@ -16,6 +18,7 @@ Consulta además los `README.md` de las carpetas afectadas antes de trabajar en 
 Respeta las responsabilidades documentadas en el monorepo. No crees árboles paralelos, duplicados de aplicaciones ni código de aplicación fuera de las ubicaciones canónicas:
 
 - `uis/website/`: web corporativa pública de Brasaland. La ruta de entrada es `/`; la marca y el copy deben corresponder a la cadena de cocina a la brasa, sus mercados Colombia/Florida y sus compromisos de consistencia, servicio cálido y rapidez.
+- Para el Hito 1, los archivos oficiales del sitio público son `uis/website/index.html`, `uis/website/application.html` y `uis/website/validation.js`. No crees copias de estos archivos en otras ubicaciones.
 - `uis/backoffice/`: aplicación interna, separada del sitio público, con layout propio y vista de entrada en `/`.
 - `services/`: APIs y servicios backend de la empresa. La plantilla recomienda comenzar con una API central FastAPI y evitar microservicios prematuros.
 - `agents/`: agentes de producto de Brasaland, con documentación, herramientas y pruebas.
@@ -26,6 +29,8 @@ Respeta las responsabilidades documentadas en el monorepo. No crees árboles par
 ## Flujo obligatorio antes de cada commit
 
 Completa estos pasos en orden antes de cualquier commit:
+
+0. Ejecuta `git diff --check` antes de cada commit; si falla, corrige los problemas antes de continuar.
 
 1. **Alineación:** contrasta los cambios con `BRIEFING.md` y las restricciones técnicas y de negocio de `memory-bank/projectbrief.md` y `memory-bank/techContext.md`. No asumas datos, integraciones o políticas que no estén documentados.
 2. **Validaciones:** ejecuta validaciones de formato aplicables, `git diff --check` y los checks/tests disponibles para cada carpeta afectada, en particular `uis/*` y `services/*`. Informa si no existen checks configurados; no afirmes que se ejecutaron si no fue así.
