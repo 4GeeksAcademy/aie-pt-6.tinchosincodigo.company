@@ -30,25 +30,24 @@
     city.value = '';
     setOptions(favorite, 'Selecciona una ciudad primero', []);
     favorite.disabled = true;
-    clearError('city');
-    clearError('favorite-location');
+    resetState('city');
+    resetState('favorite-location');
   });
 
   city.addEventListener('change', () => {
     const locations = locationsByCity[`${country.value}|${city.value}`] || [];
     setOptions(favorite, 'Ninguna / Prefiero no indicar', locations);
     favorite.disabled = !city.value;
-    clearError('city');
   });
 
   const messages = {
-    fullName: 'Ingresa tu nombre completo (nombre y apellido)',
+    'full-name': 'Ingresa tu nombre completo (nombre y apellido)',
     email: 'Ingresa un email válido (ejemplo: nombre@correo.com)',
     phone: 'El teléfono debe incluir código de país (ejemplo: +57 300 123 4567 o +1 305 123 4567)',
     country: 'Selecciona tu país',
     city: 'Selecciona tu ciudad',
     source: 'Cuéntanos cómo conociste Brasaland',
-    birthDate: 'Debes ser mayor de 18 años para registrarte en Brasa Points',
+    'birth-date': 'Debes ser mayor de 18 años para registrarte en Brasa Points',
     terms: 'Debes aceptar los términos del programa Brasa Points para continuar'
   };
 
@@ -56,41 +55,60 @@
     const target = document.querySelector(`#${id}-error`);
     const input = document.querySelector(`#${id}`);
     if (target) target.textContent = message;
-    if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (input) {
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      input.dataset.state = message ? 'invalid' : 'valid';
+    }
   }
 
-  function clearError(id) {
-    showError(id, '');
+  function resetState(id) {
+    const input = document.getElementById(id);
+    const target = document.getElementById(`${id}-error`);
+    input.removeAttribute('aria-invalid');
+    delete input.dataset.state;
+    if (target) target.textContent = '';
   }
 
   function isAdult(value) {
     if (!value) return false;
     const birth = new Date(`${value}T00:00:00`);
     const today = new Date();
-    const cutoff = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
-    return !Number.isNaN(birth.getTime()) && birth <= cutoff;
+    let age = today.getFullYear() - birth.getFullYear();
+    if (today.getMonth() < birth.getMonth()
+      || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) {
+      age -= 1;
+    }
+    return !Number.isNaN(birth.getTime()) && age >= 18;
   }
 
-  function validate() {
+  function isValidPhone(value, selectedCountry) {
+    const match = /^\+(57|1)\s?(\d[\d\s-]*\d)$/.exec(value.trim());
+    if (!match) return false;
+    const [, prefix, number] = match;
+    const digits = number.replace(/[\s-]/g, '');
+    const expectedPrefix = { CO: '57', US: '1' }[selectedCountry];
+    return (!expectedPrefix || prefix === expectedPrefix)
+      && digits.length >= 7 && prefix.length + digits.length <= 15;
+  }
+
+  function getChecks() {
     const values = Object.fromEntries(new FormData(form).entries());
     const nameParts = (values.fullName || '').trim().split(/\s+/).filter(Boolean);
     const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email || '');
-    const phonePattern = values.country === 'CO'
-      ? /^\+57\s?\d[\d\s-]{6,14}$/.test(values.phone || '')
-      : values.country === 'US'
-        ? /^\+1\s?\d[\d\s-]{6,14}$/.test(values.phone || '')
-        : /^\+(57|1)\s?\d[\d\s-]{6,14}$/.test(values.phone || '');
-
-    const checks = {
-      fullName: nameParts.length >= 2,
+    return {
+      'full-name': nameParts.length >= 2,
       email: emailValid,
-      phone: phonePattern,
-      country: Boolean(values.country),
-      city: Boolean(values.city),
+      phone: isValidPhone(values.phone || '', values.country),
+      country: Object.hasOwn(citiesByCountry, values.country),
+      city: (citiesByCountry[values.country] || []).includes(values.city),
       source: Boolean(values.source),
-      birthDate: isAdult(values.birthDate),
+      'birth-date': isAdult(values.birthDate),
       terms: form.elements.terms.checked
     };
+  }
+
+  function validate() {
+    const checks = getChecks();
     Object.entries(checks).forEach(([id, valid]) => showError(id, valid ? '' : messages[id]));
     return Object.values(checks).every(Boolean);
   }
@@ -107,12 +125,30 @@
     success.focus();
   });
 
-  form.addEventListener('input', (event) => {
+  function revalidate(event) {
+    success.classList.add('hidden');
     const id = event.target.id;
-    if (id && messages[id]) clearError(id);
-  });
-  form.addEventListener('change', (event) => {
-    const id = event.target.id;
-    if (id && messages[id]) clearError(id);
+    const checks = getChecks();
+    if (Object.hasOwn(messages, id)) {
+      showError(id, checks[id] ? '' : messages[id]);
+    }
+    if (id === 'country' && form.elements.phone.value) {
+      showError('phone', checks.phone ? '' : messages.phone);
+    }
+  }
+
+  form.addEventListener('input', revalidate);
+  form.addEventListener('change', revalidate);
+
+  document.querySelector('#reset-form-btn').addEventListener('click', () => {
+    form.reset();
+    setOptions(city, 'Selecciona primero un país', []);
+    city.disabled = true;
+    setOptions(favorite, 'Selecciona una ciudad primero', []);
+    favorite.disabled = true;
+    Object.keys(messages).forEach(resetState);
+    resetState('favorite-location');
+    success.classList.add('hidden');
+    document.querySelector('#full-name').focus();
   });
 })();

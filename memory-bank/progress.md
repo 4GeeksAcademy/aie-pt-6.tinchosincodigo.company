@@ -33,6 +33,40 @@ Fase inicial de setup de arquitectura e infraestructura AI-ready en la rama `fea
 - Archivo protegido autorizado: el desarrollador confirmó explícitamente que el `BRIEFING.md` de la raíz es el briefing oficial incorporado para este hito y autorizó incluirlo en el commit de `feature/agent-memory-bank`. No se modificó su contenido durante esta auditoría.
 - Decisión: levantado el bloqueo relativo a `BRIEFING.md`; la revisión final de readiness queda apta para commit con base en los checks disponibles y el estado verificado. No se hizo commit. Próximo paso: el desarrollador puede hacer el commit de los cambios revisados.
 
+## Auditoría del sitio público — 2026-12-03
+
+- Rama auditada: `feat/brasaland-website`. Cambios preexistentes en `uis/website/index.html` y `uis/website/application.html`; no se modificó código del sitio durante la auditoría. Sin cambios staged ni upstream configurado.
+- Dominio: contenido, mercados, 14 locales, horarios, beneficios, contactos y aviso de pedidos coinciden con `BRIEFING.md`. JSON-LD parseable y concordante con el ejemplo, con `availableLanguage: ["Spanish"]`; no se ejecutó un validador externo de Schema.org. No se observaron aplicaciones paralelas en el alcance pendiente.
+- Semántica: landmarks y encabezados sin saltos; todos los controles tienen label explícito o envolvente. Pendientes: asociación del error de términos mediante `aria-describedby`, nombre accesible más descriptivo del gráfico hero y evaluación de `figure`/`figcaption` para fotografías con leyenda.
+- Verificación funcional con jsdom: formulario vacío bloqueado; registro válido con campos opcionales vacíos muestra éxito y enfoca el mensaje; opciones dependientes coinciden con los 14 locales y se limpian/deshabilitan al quitar el país; email inválido, prefijo telefónico de otro país y términos sin aceptar bloqueados.
+- Fallos reproducidos: los nombres de validación `fullName`/`birthDate` no coinciden con los IDs `full-name`/`birth-date`; nombre o edad inválidos bloquean sin mensaje ni foco en el campo. El teléfono `+57 3------` se acepta. El éxito permanece visible al editar un registro ya validado. No hay botón de limpiar ni estilos de error/éxito por campo; los eventos de edición borran errores sin revalidar.
+- Responsive: utilidades base móviles y variantes `sm:`/`md:` presentes; no es obligatorio usar `lg:`. Hay bloques `<style>` con reglas redundantes y variables sin uso, sin atributos `style`. Falta README propio y comando local documentado.
+- Checks ejecutados: `node --check uis/website/validation.js` correcto; `git diff --check` y `git diff --cached --check` con código 0; `git diff HEAD --exit-code -- BRIEFING.md` con código 0. No hay scripts de formato, lint, build o tests configurados para el sitio.
+- Servidor temporal verificado: `python -u -m http.server 8765 --bind 127.0.0.1 --directory uis/website`; ambas páginas y `validation.js` respondieron HTTP 200. No demuestra carga correcta de dependencias externas.
+- Bloqueo de navegador: Chromium no arrancó por ausencia de `libglib-2.0.so.0`. No se verificaron renderizado, desbordamientos ni recorrido real con Tab/Shift+Tab/Enter; jsdom no sustituye esas pruebas.
+- Decisión: BLOQUEADO para aprobación de commit/push. Corregir fallos, documentar ejecución y completar pruebas visuales y de teclado. Resolver si el límite de edad incluye exactamente 18 años: el código los admite, mientras el texto dice "mayor de 18". No se hizo commit ni push.
+
+### Correcciones del sitio — 2026-12-04
+
+- Aplicados los ajustes solicitados en los tres archivos oficiales: hero con `figure`/imagen descriptiva/`figcaption`, eliminación de CSS redundante y de la anulación de `tracking-*`, asociación accesible del error de términos, valores explícitos de origen y botón de limpiar.
+- Corregidos IDs de validación, mensajes, foco, `aria-invalid` y estados visuales `data-state`. El teléfono cuenta dígitos reales y comprueba el prefijo del país; el límite solicitado queda definido como edad >= 18 años. Las ediciones revalidan y ocultan la confirmación; limpiar restaura campos, dependencias, mensajes y estados.
+- Verificado con jsdom: envío vacío, nombre inválido/corregido, menor de edad y cumpleaños 18 exacto, teléfono inválido y válido de ambos países, prefijo incompatible, revalidación, foco de error/éxito, ocultación de éxito, 14 locales y limpieza completa. También se comprobó la estructura solicitada del HTML, JSON-LD parseable y sintaxis del JavaScript inline y externo.
+- Servidor temporal con HTTP 200 para ambas páginas y `validation.js`; `git diff --check` correcto y briefing sin cambios contra `HEAD`. No se añadieron dependencias ni archivos de pruebas al repositorio.
+- Pendientes de la auditoría anterior: validación visual/responsive y recorrido real de teclado (Chromium continúa sin las bibliotecas necesarias), documentación de ejecución local y configuración de upstream antes del primer push. No se hizo commit ni push.
+
+### Semántica de historia y documentación local — 2026-12-04
+
+- Convertida la fotografía de historia en `figure` con `alt` descriptivo y `figcaption`, sin ocultarla a tecnologías de asistencia.
+- Creado `uis/website/README.md` con el comando Python 3, reenvío privado del puerto 8765 en Codespaces, rutas, dependencias externas y pasos para Lighthouse, PageSpeed Insights y comprobaciones manuales. PageSpeed requiere una URL pública autorizada, no localhost ni el puerto privado.
+- Verificado con jsdom contra el briefing: JSON-LD completo (única adaptación: idioma Spanish), aviso de pedidos literal, dos figuras accesibles, labels y descripciones de todos los campos obligatorios, reglas CSS de estado/foco, ocho mensajes exactos, bloqueo y foco, revalidación, teléfonos CO/US, edad >= 18, ocultación del éxito y limpieza tras éxito/errores. El formulario y JavaScript ya satisfacían estos ajustes; no necesitaron cambios adicionales.
+- Sintaxis del JavaScript externo e inline correcta; `git diff --check` correcto; `BRIEFING.md` intacto contra `HEAD`. El comando documentado sirvió ambas páginas y el JavaScript con HTTP 200; servidor temporal detenido tras la verificación.
+- Permanecen pendientes Lighthouse/PageSpeed y las comprobaciones visuales/responsive y de teclado reales. La comprobación de reglas CSS con jsdom no certifica el foco renderizado. No se hizo commit ni push.
+
+### Consolidación de documentación — 2026-12-04
+
+- Por solicitud del desarrollador, trasladada la información de `uis/website/README.md` a la sección «Ejecución local y verificación» de `specs.md` y eliminado el README. Se conservan las instrucciones de Codespaces, puerto privado, dependencias externas, Lighthouse, PageSpeed y pruebas manuales y básicas.
+- Cambio exclusivamente documental, sin modificaciones adicionales al sitio ni al briefing. No se hizo commit ni push.
+
 ## Próximos pasos previstos
 
 1. Ejecutar el flujo de entrega definido en `AGENTS.md` y auditar la rama con `.agents/skills/brasaland-feature-readiness/SKILL.md`.
