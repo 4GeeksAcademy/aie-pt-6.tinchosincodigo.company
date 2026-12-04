@@ -1,139 +1,203 @@
-# Bienvenido a Brasaland
+# BRIEFING.md — Brasaland
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#bienvenido-a-brasaland)
+## Hito 1: Sitio Web Público de tu Empresa
 
-## AI Engineering · 4Geeks Academy — Briefing de empresa
+_These instructions are available in English._
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#ai-engineering--4geeks-academy--briefing-de-empresa)
+Este documento describe tu empresa y la situación concreta para la que estás construyendo este hito. Léelo completo antes de escribir ningún código. Todo lo que construyas debe reflejar este contexto.
 
----
+### Tu empresa
 
-Brasaland es una cadena de restaurantes de cocina a la brasa fundada en 2008 en Medellín, Colombia. Lo que empezó como un único local familiar se convirtió, en quince años, en una cadena de 14 restaurantes propios que opera en dos países: Colombia y Estados Unidos (Florida). La empresa emplea a unas 115 personas y factura alrededor de 6 millones de dólares anuales.
+Brasaland es una cadena de restaurantes de comida a la brasa fundada en 2008 en Medellín, Colombia. Lo que comenzó como un único local familiar ha crecido hasta convertirse en una cadena de 14 restaurantes propios operando en Colombia y Estados Unidos (Florida). La empresa emplea aproximadamente 115 personas entre personal de cocina y sala, gestión de operaciones, y el equipo corporativo con sede en Medellín y oficina comercial en Miami. La facturación anual ronda los 6 millones de dólares. La marca se construye sobre tres pilares: calidad consistente del producto en cada local, experiencia cálida y confiable para el cliente, y rapidez en el servicio.
 
-La marca siempre ha representado tres cosas: una comida que sabe igual independientemente de si la pides en Medellín o en Miami, una experiencia de servicio cálida y consistente, y una cocina que se mueve rápido. Esos tres compromisos son los que construyeron el negocio — y son también los que hacen que gestionarlo sea cada vez más difícil sin las herramientas adecuadas.
+### Tu departamento y el problema que debes resolver
 
-## Cómo está organizada la empresa
+Trabajas en Brasaland Digital, el equipo interno creado por la CEO Mariana Restrepo para liderar la transformación digital de la empresa, y reportas directamente al CTO Nicolás Park. El sitio web corporativo actual de Brasaland es de 2019, no permite pedidos en línea, y solo muestra el menú. No refleja que la empresa opera en dos países ni presenta adecuadamente la experiencia de marca. Camila Ospina (Gerente de Marketing) necesita un sitio web renovado que presente la marca profesionalmente, muestre las ubicaciones en ambos países, y capture información de personas interesadas en formar parte del programa de fidelización digital.
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#c%C3%B3mo-est%C3%A1-organizada-la-empresa)
-Brasaland opera desde su sede en Medellín. Hay una oficina comercial y de operaciones en Miami que coordina los locales de Florida. La empresa está liderada por **Mariana Restrepo**, hija del fundador y CEO desde 2019. Fue ella quien llevó el negocio al mercado estadounidense y ahora está centrada en construir los sistemas internos que permitan seguir creciendo sin perder lo que hace buena a la marca.
+### Tu stakeholder
 
-La empresa se organiza en las siguientes áreas:
+**Camila Ospina**, Gerente de Marketing
 
-**Operaciones de Restaurante** es el corazón del negocio. Felipe Guerrero lidera un equipo de supervisores que supervisan los 14 locales en los dos países. Cada día, cada local gestiona su propia cocina, a su propio equipo y sus propios pedidos de materia prima, en gran medida sin visibilidad desde la sede.
+> Hola,
+>
+> Necesitamos relanzar nuestro sitio web corporativo. Debe presentar Brasaland como lo que somos: una cadena seria de restaurantes a la brasa con presencia en Colombia y Estados Unidos. Quiero una landing page que explique nuestra propuesta de valor, muestre nuestras ubicaciones en ambos países, y presente nuestro nuevo programa de fidelización digital "Brasa Points". También necesito una página con un formulario para que las personas puedan registrarse en el programa de fidelización. Actualmente usamos tarjetas físicas que se pierden y no generan datos. Quiero capturar: nombre, email, teléfono, país, ciudad, ubicación favorita, preferencias alimentarias, y cómo nos conocieron. El sitio debe ser responsive, accesible, y optimizado para SEO. El soporte multiidioma (español e inglés) es opcional pero altamente recomendado; empieza con un idioma base. Usa Tailwind y asegúrate de que las validaciones funcionen perfectamente.
 
-**Compras y Proveedores** gestiona las relaciones con los aproximadamente 20 proveedores que suministran todo, desde carne y vegetales hasta embalajes y productos de limpieza. Lucía Fernández lleva esta función, negociando de forma independiente en cada mercado sin datos consolidados de lo que realmente está gastando la cadena.
+## Alcance de idioma
 
-**Marketing y Experiencia Digital** es responsable de cómo Brasaland se presenta a sus clientes: la web, las redes sociales, el programa de fidelización y las campañas. Camila Ospina lidera el equipo. La marca existe en dos mercados culturalmente muy distintos y, por ahora, no hay prácticamente ningún dato sobre quiénes son los clientes de Brasaland.
+El soporte multiidioma es opcional pero altamente recomendado por la operación de Brasaland en Colombia y Estados Unidos.
+Debes escoger un idioma base para toda la experiencia del sitio y del formulario.
+Si implementas un segundo idioma, trátalo como una mejora (sin reducir la calidad/completitud del idioma base).
 
-**Personas y Cultura** gestiona todo lo relacionado con las 115 personas que trabajan en los 14 locales: contratos, horarios, onboarding y RRHH del día a día. Ashley Turner lidera esta función desde Miami y trabaja a diario con la complejidad de dos mercados laborales muy distintos.
+## Contenido de la landing page
 
-**Formación y Estándares de Calidad** es el área donde Jake Morrison trabaja para garantizar que una hamburguesa de Brasaland se prepare y se presente de la misma manera en todas las cocinas. Los materiales de formación existen, pero son difíciles de consultar y aún más difíciles de mantener actualizados en dos países.
+Tu landing page debe incluir las siguientes secciones, en este orden:
 
-**Tecnología** está liderada por el CTO Nicolás Park, con sede en Medellín y un equipo pequeño. El stack tecnológico actual es mínimo: una web estática, una app obsoleta, sistemas de punto de venta distintos en cada país, y una colección de hojas de cálculo que llevan años haciendo el trabajo de sistemas de gestión reales.
+### Header
 
-**Dirección Ejecutiva** recae en Mariana, quien actualmente toma la mayoría de las decisiones estratégicas basándose en llamadas telefónicas, informes semanales en PDF que llegan los martes por la mañana y su propia experiencia del negocio.
+Logo o nombre "Brasaland"
 
-## Dónde está la empresa hoy
+- Selector de idioma (ES | EN) si implementas un segundo idioma
+- Navegación: Inicio | Ubicaciones | Menú | Brasa Points | Contacto
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#d%C3%B3nde-est%C3%A1-la-empresa-hoy)
-Brasaland es rentable y tiene una base de clientes fiel en los dos mercados. Pero está gestionando una operación en dos países con herramientas diseñadas para un único restaurante local. Las consecuencias son visibles: pedidos de materia prima hechos por WhatsApp sin datos de inventario detrás, un programa de fidelización que funciona con tarjetas físicas de sello que los clientes pierden constantemente, ninguna visibilidad en tiempo real de lo que ocurre en cada local, y un equipo directivo que no puede responder preguntas básicas del negocio sin hacer llamadas.
+### Hero
 
-Mientras tanto, los competidores — incluidas cadenas más nuevas y más pequeñas — están ganando terreno con pedidos digitales, marketing basado en datos y dashboards operativos que permiten a sus managers actuar sobre información real en lugar de intuición.
+- **Titular:** "El sabor de la brasa, en cada bocado"
+- **Subtítulo:** "Desde 2008 sirviendo las mejores carnes a la brasa en Colombia y Estados Unidos. 14 ubicaciones, una misma pasión por la calidad y el sabor."
+- **Call to action:** Botón "Únete a Brasa Points" que enlace al formulario
 
-Mariana ha creado un equipo interno llamado **Brasaland Digital** para cambiar esto. El mandato es construir las herramientas, los sistemas y las automatizaciones que permitan a Brasaland operar como una empresa moderna sin perder el alma de lo que siempre ha sido.
+### Nuestra Historia (párrafo + imagen)
 
-**Tú eres parte de ese equipo.**
+Fundada en Medellín en 2008, Brasaland comenzó como un sueño familiar: compartir el auténtico sabor de la carne a la brasa con calidad constante y servicio cálido. Hoy somos 14 restaurantes en dos países, pero mantenemos la misma receta de éxito: productos frescos, técnicas tradicionales, y pasión por cada plato que servimos.
 
----
+### Lo que nos hace únicos (3 columnas)
 
-## Los departamentos y sus problemas
+1. **Calidad Consistente**
+   - Mismas recetas y estándares en todos los locales
+   - Ingredientes frescos seleccionados diariamente
+2. **Experiencia Cálida**
+   - Servicio amable y atento
+   - Ambiente familiar en cada visita
+3. **Rapidez**
+   - Tu comida lista en minutos
+   - Sin sacrificar sabor ni calidad
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#los-departamentos-y-sus-problemas)
+### Nuestras Ubicaciones (2 columnas)
 
-### 🍖 Operaciones de restaurante
+- **Colombia**
+  - 10 restaurantes en Medellín, Bogotá y Cali
+  - Horario: Lun-Dom 11:00 - 22:00
+- **Estados Unidos (Florida)**
+  - 4 restaurantes en Miami y Orlando
+  - Horario: Mon-Sun 11:00 AM - 10:00 PM
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#-operaciones-de-restaurante)
-**Director:** Felipe Guerrero
+### Brasa Points (sección destacada)
 
-Cada uno de los 14 locales opera en gran medida de forma aislada. No hay visibilidad centralizada: Felipe no sabe en tiempo real cuántos cubiertos se sirvieron hoy en el local del centro de Medellín ni si el restaurante de Miami está teniendo una semana floja. Los pedidos de ingredientes se hacen por WhatsApp o teléfono, lo que provoca exceso de stock en algunos locales y roturas en otros. Los informes de turno se rellenan en papel o Excel y se envían a RRHH semanalmente.
+#### Gana puntos con cada visita
 
-**Qué necesitan:** Un dashboard de ventas en tiempo real por local (en COP y USD), un sistema inteligente de pedidos de ingredientes basado en ventas históricas y stock actual, y alertas automáticas cuando un local no registra ventas durante el horario de apertura.
+- Acumula 1 punto por cada $10.000 COP o $5 USD
+- Canjea tus puntos por descuentos y platos gratis
+- Ofertas exclusivas para miembros
+- Registro 100% digital - ¡ya no más tarjetas de papel!
 
----
+### Contacto
 
-### 🛒 Compras y proveedores
+- **Email:** hola@brasaland.com
+- **Colombia:** +57 4 123 4567
+- **Florida:** +1 305 123 4567
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#-compras-y-proveedores)
-**Responsable:** Lucía Fernández
+### Footer
 
-Brasaland trabaja con alrededor de 20 proveedores entre Colombia y Florida — carne, verduras, salsas, bebidas, packaging, productos de limpieza. La negociación de precios se hace por email y Excel. Lucía se entera de los cambios en el precio de las materias primas cuando llega la factura. No existe ningún dato consolidado de compras a nivel de cadena.
+- © 2025 Brasaland. Todos los derechos reservados.
+- Instagram | Facebook
 
-**Qué necesitan:** Una plataforma de gestión de proveedores con historial de precios y alertas, y visibilidad consolidada de compras para facilitar negociaciones centralizadas en ambos mercados.
+## Campos del formulario de registro Brasa Points
 
----
+Tu formulario debe capturar la siguiente información:
 
-### 📱 Marketing y experiencia digital
+| Campo                                | Tipo     | Validación                                                                          | Obligatorio |
+| ------------------------------------ | -------- | ----------------------------------------------------------------------------------- | ----------- |
+| **Nombre completo**                  | text     | Mínimo 2 palabras                                                                   | Sí          |
+| **Email**                            | email    | Formato válido de email                                                             | Sí          |
+| **Teléfono**                         | tel      | Formato: +[código país] [número]                                                    | Sí          |
+| **País**                             | select   | Colombia / Estados Unidos                                                           | Sí          |
+| **Ciudad**                           | select   | Medellín / Bogotá / Cali / Miami / Orlando (según país)                             | Sí          |
+| **Ubicación favorita de Brasaland**  | select   | Lista de 14 restaurantes según país y ciudad                                        | No          |
+| **Preferencias alimentarias**        | checkbox | Sin restricciones / Vegetariano / Sin gluten / Otro                                 | No          |
+| **¿Cómo nos conociste?**             | select   | Redes sociales / Recomendación / Pasando por el local / Búsqueda en internet / Otro | Sí          |
+| **Fecha de nacimiento**              | date     | Mayor de 18 años                                                                    | Sí          |
+| **Acepto términos del programa**     | checkbox | Debe estar marcado para enviar                                                      | Sí          |
+| **Quiero recibir ofertas por email** | checkbox | Opcional, por defecto no marcado                                                    | No          |
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#-marketing-y-experiencia-digital)
-**Responsable:** Camila Ospina
+## Validaciones específicas
 
-La web de Brasaland es de 2019, no acepta pedidos online y tiene una valoración de 2,8 en la app store. El programa de fidelización ("Brasa Points") funciona con tarjetas físicas de sellos — el 60% de los clientes no las usa y las tarjetas no generan ningún dato. No hay ninguna información sobre quiénes son realmente los clientes de Brasaland.
+- **Nombre completo:** Debe contener al menos nombre y apellido
+- **Email:** Debe ser formato válido (contener @ y dominio)
+- **Teléfono:** Debe comenzar con + seguido del código de país (+57 para Colombia, +1 para USA)
+- **Ciudad:** Las opciones de ciudad deben cambiar dinámicamente según el país seleccionado
+- **Ubicación favorita:** Las opciones deben filtrarse según país y ciudad seleccionados
+- **Fecha de nacimiento:** El usuario debe ser mayor de 18 años (validar fecha)
+- **Términos del programa:** El checkbox debe estar marcado para poder enviar
 
-**Qué necesitan:** Una app digital de fidelización y pedidos, un CRM de clientes con historial de pedidos y preferencias, y un motor de personalización que sugiera productos relevantes en función del comportamiento.
+## Lógica de campos dependientes
 
----
+País → Ciudad:
 
-### 🧑‍🤝‍🧑 Personas y cultura
+- Si selecciona "Colombia": mostrar Medellín, Bogotá, Cali
+- Si selecciona "Estados Unidos": mostrar Miami, Orlando
+  País + Ciudad → Ubicación favorita:
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#%E2%80%8D%E2%80%8D-personas-y-cultura)
-**Responsable:** Ashley Turner (Miami)
+- Colombia - Medellín: Brasaland El Poblado, Brasaland Laureles, Brasaland Envigado, Brasaland Sabaneta
+- Colombia - Bogotá: Brasaland Usaquén, Brasaland Chapinero, Brasaland Zona Rosa
+- Colombia - Cali: Brasaland Granada, Brasaland Ciudad Jardín, Brasaland Unicentro
+- USA - Miami: Brasaland Brickell, Brasaland Coral Gables
+- USA - Orlando: Brasaland Downtown, Brasaland International Drive
 
-Gestionar 115 personas en 14 locales de dos países con legislaciones laborales muy distintas genera una carga administrativa enorme. La mayoría de los procesos de RRHH se gestionan por email y Excel. La incorporación de nuevo personal de cocina — con alta rotación — es completamente manual.
+## Mensajes de error esperados
 
-**Qué necesitan:** Un portal interno de RRHH para solicitudes de vacaciones y gestión de ausencias, un flujo automatizado de onboarding, y un dashboard de KPIs de RRHH con rotación, absentismo y tiempos de cobertura de vacantes — segmentado por país.
+Cuando un campo no cumpla la validación, muestra estos mensajes específicos:
 
----
+- **Nombre completo:** "Ingresa tu nombre completo (nombre y apellido)"
+- **Email:** "Ingresa un email válido (ejemplo: nombre@correo.com)"
+- **Teléfono:** "El teléfono debe incluir código de país (ejemplo: +57 300 123 4567 o +1 305 123 4567)"
+- **País:** "Selecciona tu país"
+- **Ciudad:** "Selecciona tu ciudad"
+- **Cómo nos conociste:** "Cuéntanos cómo conociste Brasaland"
+- **Fecha de nacimiento:** "Debes ser mayor de 18 años para registrarte en Brasa Points"
+- **Términos del programa:** "Debes aceptar los términos del programa Brasa Points para continuar"
 
-### 🎓 Formación y estándares de calidad
+## Mensaje de éxito
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#-formaci%C3%B3n-y-est%C3%A1ndares-de-calidad)
-**Responsable:** Jake Morrison (Miami)
+Cuando el formulario se valide correctamente (simular envío), mostrar:
 
-Todos los locales deben seguir las mismas recetas, técnicas de preparación y estándares de presentación independientemente del país. Los materiales de formación están en un Google Drive compartido que nadie sabe navegar. Cuando cambia una receta o un procedimiento, comunicar la actualización a los 14 locales en dos idiomas lleva días y suele generar confusión.
+> **¡Bienvenido a Brasa Points!**
+>
+> Tu registro ha sido exitoso. Recibirás un email de confirmación en los próximos minutos con los detalles de tu cuenta y cómo empezar a acumular puntos.
+>
+> ¡Ya puedes disfrutar de tus beneficios en cualquiera de nuestras 14 ubicaciones!
 
-**Qué necesitan:** Una plataforma de formación con un catálogo de recetas con búsqueda, un itinerario de incorporación estructurado para el nuevo personal, y un sistema que distribuya actualizaciones de recetas a todos los locales simultáneamente. El soporte multiidioma (español e inglés) es opcional pero altamente recomendado, empezando por un idioma base.
+## Restricción específica
 
----
+El programa Brasa Points está diseñado para clientes mayores de 18 años que quieren acumular puntos con sus visitas. No es un formulario de reservas ni de pedidos en línea. El sitio debe incluir un mensaje visible que diga: "¿Quieres hacer un pedido? Llama a tu ubicación favorita o visítanos directamente. ¡Pronto tendremos pedidos en línea!"
 
-### 💻 Tecnología
+## Schema.org markup requerido
 
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#-tecnolog%C3%ADa)
-**CTO:** Nicolás Park (Medellín)
+Implementa el siguiente marcado Schema.org en tu landing page:
 
-El stack tecnológico actual de Brasaland es mínimo: una web estática, una app desactualizada, un terminal de punto de venta diferente en cada país sin integración, y hojas de cálculo que actúan como sistemas de gestión. No hay API interna, ni datos consolidados, ni telemetría. Nicolás tiene el mandato de construir la plataforma digital de Brasaland desde casi cero.
+Si entregas un solo idioma, configura `availableLanguage` únicamente con ese idioma base.
 
-**Qué necesitan:** Una API central de Brasaland que cubra locales, menús, ventas, clientes y proveedores; telemetría en tiempo real desde cada local; y un pipeline de datos que alimente los dashboards de operaciones, marketing y finanzas.
-
----
-
-### 📊 Dirección ejecutiva
-
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#-direcci%C3%B3n-ejecutiva)
-**CEO:** Mariana Restrepo
-
-Mariana gestiona una cadena de 14 locales en dos mercados sin un dashboard unificado. Sus decisiones se basan en llamadas con el equipo de operaciones, informes en PDF que llegan los martes y la intuición. No puede responder en tiempo real: "¿cuánto vendimos esta semana en Florida?" o "¿qué local tiene el ticket medio más alto este mes?"
-
-**Qué necesita:** Un dashboard ejecutivo con las ventas totales de la cadena en USD y COP, un asistente de IA al que pueda consultar en lenguaje natural, y un informe semanal automatizado generado y enviado cada lunes a las 7 de la mañana.
-
----
-
-## ¿Por qué elegir Brasaland?
-
-[](https://github.com/4GeeksAcademy/ai-engineering-syllabus/blob/main/content/contexts/00-general-contexts/brasaland-BRIEFING.es.md#por-qu%C3%A9-elegir-brasaland)
-Elige Brasaland si te atraen:
-
-- **Productos orientados al consumidor** — una app de fidelización, una web corporativa, un CRM de clientes — construidos para personas reales que van a restaurantes.
-- **Complejidad multipaís** — construir sistemas que funcionen simultáneamente en dos países, dos monedas y dos idiomas.
-- **Operaciones a escala** — 14 locales físicos generando datos que hay que capturar, unificar y mostrar en tiempo real.
-- **Un dominio universalmente comprensible** — todo el mundo entiende qué hace un restaurante, lo que facilita centrarse en la ingeniería.
-  Los retos de IA en Brasaland van desde la predicción de demanda de ingredientes y la personalización del menú hasta agentes de soporte multilingüe y telemetría de ventas en tiempo real. Si quieres construir sistemas cuyo valor una persona no técnica entienda de inmediato, Brasaland es tu empresa.
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Brasaland",
+  "description": "Cadena de restaurantes de comida a la brasa en Colombia y Estados Unidos",
+  "url": "https://brasaland.com",
+  "foundingDate": "2008",
+  "servesCuisine": "Grilled food, Colombian cuisine",
+  "priceRange": "$$",
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "addressCountry": "CO",
+      "addressLocality": "Medellín",
+      "addressRegion": "Antioquia"
+    },
+    {
+      "@type": "PostalAddress",
+      "addressCountry": "US",
+      "addressLocality": "Miami",
+      "addressRegion": "FL"
+    }
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+57-4-123-4567",
+    "contactType": "customer service",
+    "availableLanguage": ["Spanish", "English"]
+  },
+  "sameAs": [
+    "https://instagram.com/brasaland",
+    "https://facebook.com/brasaland"
+  ]
+}
+```
