@@ -6,19 +6,14 @@
   <meta name="description" content="Brasaland: restaurantes de comida a la brasa en Colombia y Florida. Calidad, calidez y rapidez desde 2008.">
   <meta name="theme-color" content="#1c1b18">
   <title>Brasaland | El sabor de la brasa</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            stone: { 50: '#faf7f2', 100: '#f0ebe4', 500: '#686058', 950: '#1c1b18' }
-          },
-          fontFamily: { sans: ['Verdana', 'Geneva', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" as="image" fetchpriority="high"
+    imagesrcset="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=480&amp;q=85 480w,
+      https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=700&amp;q=85 700w,
+      https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1000&amp;q=85 1000w,
+      https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1400&amp;q=85 1400w"
+    imagesizes="(min-width: 1280px) 600px, (min-width: 768px) calc(50vw - 2.5rem), calc(100vw - 2.5rem)">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org","@type":"Restaurant","name":"Brasaland",
@@ -52,7 +47,16 @@
       <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_20%,rgba(180,83,9,.5),transparent_55%),linear-gradient(120deg,#1c1917,#431407)]"></div>
       <div class="mx-auto grid min-h-[620px] max-w-7xl items-center gap-10 px-5 py-20 md:grid-cols-2 md:py-28">
         <div><p class="mb-5 font-bold uppercase tracking-[.22em] text-amber-400">Brasaland · Desde 2008</p><h1 class="max-w-2xl text-5xl font-black leading-[1.05] md:text-7xl">El sabor de la brasa, en cada bocado</h1><p class="mt-6 max-w-xl text-lg leading-8 text-stone-200">Desde 2008 sirviendo las mejores carnes a la brasa en Colombia y Estados Unidos. 14 ubicaciones, una misma pasión por la calidad y el sabor.</p><a href="application.html" class="mt-8 inline-flex rounded-full bg-amber-500 px-7 py-4 font-extrabold text-stone-950 transition hover:bg-amber-400">Únete a Brasa Points <span aria-hidden="true" class="ml-2">↗</span></a></div>
-        <figure class="relative isolate flex aspect-[4/3] min-h-72 items-end overflow-hidden rounded-[2rem] border border-white/10 bg-stone-900"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" srcset="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=700&amp;q=85 700w, https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1400&amp;q=85 1400w" sizes="(min-width: 1280px) 600px, (min-width: 768px) 48vw, 100vw" width="1400" height="1050" fetchpriority="high" decoding="async" alt="Carne asada servida en una tabla con acompañamientos" class="absolute inset-0 -z-10 h-full w-full object-cover"><figcaption class="w-full bg-stone-950/95 px-6 py-5 text-center text-sm font-bold uppercase tracking-[.25em] text-amber-200">Fuego · sabor · tradición</figcaption></figure>
+        <figure class="relative isolate flex aspect-[4/3] min-h-72 items-end overflow-hidden rounded-[2rem] border border-white/10 bg-stone-900">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+            srcset="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=480&amp;q=85 480w,
+              https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=700&amp;q=85 700w,
+              https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1000&amp;q=85 1000w,
+              https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=1400&amp;q=85 1400w"
+            sizes="(min-width: 1280px) 600px, (min-width: 768px) calc(50vw - 2.5rem), calc(100vw - 2.5rem)"
+            width="1400" height="1050" fetchpriority="high" decoding="async" alt="Carne asada servida en una tabla con acompañamientos" class="absolute inset-0 -z-10 h-full w-full object-cover">
+          <figcaption class="w-full bg-stone-950/95 px-6 py-5 text-center text-sm font-bold uppercase tracking-[.25em] text-amber-200">Fuego · sabor · tradición</figcaption>
+        </figure>
       </div>
     </section>
     <section class="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:items-center">

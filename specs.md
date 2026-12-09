@@ -41,7 +41,13 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory uis/website
 
 En un entorno local, abre `http://127.0.0.1:8765/`. Detén el servidor con `Ctrl+C`.
 
-No se necesita instalar paquetes para servir el sitio. Tailwind se carga desde su CDN y las imágenes desde Unsplash, por lo que se requiere conexión a internet para comprobar el diseño completo. El CDN de Tailwind se utiliza para este prototipo; una publicación de producción debe generar CSS estático.
+No se necesita instalar paquetes para servir el sitio: ambas páginas usan la hoja Tailwind estática incluida en `uis/website/tailwind.css`. Solo las imágenes se cargan desde Unsplash.
+
+Al cambiar utilidades de Tailwind o su configuración, regenera la hoja desde la raíz (requiere Node.js y npm) e incluye el resultado en el cambio:
+
+```bash
+npm exec --yes --package=tailwindcss@3.4.17 -- tailwindcss --config uis/website/tailwind.config.cjs --minify --output uis/website/tailwind.css
+```
 
 ### Auditoría en navegador
 

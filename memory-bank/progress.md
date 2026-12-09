@@ -67,6 +67,12 @@ Fase inicial de setup de arquitectura e infraestructura AI-ready en la rama `fea
 - Por solicitud del desarrollador, trasladada la información de `uis/website/README.md` a la sección «Ejecución local y verificación» de `specs.md` y eliminado el README. Se conservan las instrucciones de Codespaces, puerto privado, dependencias externas, Lighthouse, PageSpeed y pruebas manuales y básicas.
 - Cambio exclusivamente documental, sin modificaciones adicionales al sitio ni al briefing. No se hizo commit ni push.
 
+### Rendimiento del sitio público — 2026-12-09
+
+- Rama `feat/brasaland-website`: ambas páginas sustituyen Tailwind Play CDN por una hoja local minificada. La landing precarga el hero con candidatos responsivos y conserva la carga diferida de la imagen secundaria.
+- Se mantienen el contenido del briefing, el JSON-LD `Restaurant`, las clases Tailwind y la validación del formulario. La hoja se recompiló sin diferencias; `node --check` pasó para `validation.js` y la configuración. Las páginas y la hoja respondieron HTTP 200, y `BRIEFING.md` sigue intacto.
+- No hay suite de tests, linter ni formateador configurados para el sitio. Pendiente: verificar en Chrome el primer pintado y el formulario, y adjuntar al PR una nueva medición Lighthouse móvil. Chromium no arranca en el contenedor por bibliotecas de sistema faltantes; no se ha confirmado la meta de rendimiento.
+
 ## Próximos pasos previstos
 
 1. Ejecutar el flujo de entrega definido en `AGENTS.md` y auditar la rama con `.agents/skills/brasaland-feature-readiness/SKILL.md`.
